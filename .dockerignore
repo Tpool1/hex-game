@@ -1,0 +1,12 @@
+*
+!Dockerfile
+!package.json
+!server.js
+!index.html
+!postgame-ad.html
+!server/
+!server/**
+!src/
+!src/**
+!assets/
+!assets/**

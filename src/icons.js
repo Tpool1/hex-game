@@ -1,0 +1,37 @@
+const shapes = {
+  dice: '<rect x="2.8" y="5.4" width="13" height="13" rx="2" transform="rotate(-10 9 12)"/><path d="m13.7 3.8 5.6 1.5a2 2 0 0 1 1.4 2.5l-2.4 9"/><circle cx="6.8" cy="9.5" r=".8" fill="currentColor"/><circle cx="11.5" cy="14.8" r=".8" fill="currentColor"/>',
+  book:'<path d="M3 5.4c3.5-1.2 6-.9 9 1 3-1.9 5.5-2.2 9-1v14c-3.5-1.2-6-.9-9 1-3-1.9-5.5-2.2-9-1zM12 6.4v14"/>',
+  board:'<path d="m7.5 3 4.5 2.6v5.1l-4.5 2.6L3 10.7V5.6zm9 0L21 5.6v5.1l-4.5 2.6-4.5-2.6V5.6zM12 10.7l4.5 2.6v5.1L12 21l-4.5-2.6v-5.1z"/>',
+  sound:'<path d="M3 9h4l5-4v14l-5-4H3zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
+  muted:'<path d="M3 9h4l5-4v14l-5-4H3zM16 9l5 6m0-6-5 6"/>',
+  flag:'<path d="M5 21V3c5-4 8 4 15 0l-2 5 2 4c-7 4-10-4-15 0"/>',
+  reset:'<path d="M3.6 10a8.5 8.5 0 1 1 .4 5m-.4-11v6h6"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M5 12h14"/>',
+  close:'<path d="m5.5 5.5 13 13m0-13-13 13"/>', check:'<path d="m4 12 5 5L20 6"/>',
+  key:'<path d="m3 5 6-2 6 2 6-2v15l-6 2-6-2-6 2zM9 3v15m6-13v15"/>',
+  expand:'<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>',
+  build:'<path d="m3 12 6-6 6 6m-10-2v9h8v-9M8 19v-4h3v4M13 7l2-3h3l3 4v11h-5"/>',
+  settlement:'<path d="m2 11 10-8 10 8m-17-1v11h14V10m-10 11v-7h6v7"/>',
+  city:'<path d="M3 21V9l5-4 5 4v12m0-9 4-4 4 4v9zM6 11h3m-3 4h3m7-1h2"/>',
+  road:'<path d="m6 21 3-18m6 0 3 18m-6-2v-3m0-3v-3m0-3V5"/>',
+  trade:'<path d="M3 8h17l-4-4m5 12H4l4 4"/>',
+  develop:'<path d="m7 4 11-2 3 15-3 .6M4 6h12v15H4z"/><path d="m10 10 1.1 2.1 2.4.3-1.7 1.7.4 2.4-2.2-1.1-2.2 1.1.4-2.4-1.7-1.7 2.4-.3z"/>',
+  cards:'<path d="m6 5 9-3m1 3 3-1 3 13-3 1M3 7h13v14H3z"/>',
+  award:'<circle cx="12" cy="8" r="5"/><path d="m8.5 12-3 8 4-1 2.5 2 1.2-6m2-3 3.2 8-3.5-1-2 2"/>',
+  compass:'<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+  bank:'<path d="m2 8 10-6 10 6zM4 19h16M2 22h20M6 10v6m6-6v6m6-6v6"/>',
+  history:'<path d="M3 10a9 9 0 1 1 1 7M3 4v6h6m3-3v6l4 2"/>',
+  arrow:'<path d="M3 12h17m-7-6 7 6-7 6"/>', chevron:'<path d="m9 5 7 7-7 7"/>',
+  knight:'<path d="m5 18 12-13 4-2-1 5L8 20m-5-5 7 7M3 21l3-3"/>',
+  users:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2c0-6 12-6 12 0v2M16 5c4 .5 4 5 1 6m0 4c3 .5 4 2 4 5"/>',
+  inventory:'<path d="m3 8 9-5 9 5-9 5zm0 0v10l9 4 9-4V8m-9 5v9m-5-17 10 5"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.5"/>',
+  anchor:'<circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 10h8M3 14c.5 4 4 6 9 7 5-1 8.5-3 9-7m-18 0 3 2m15-2-3 2"/>',
+  mountain:'<path d="m2 19 7-12 3 5 3-8 7 15zM7 11l2 2 2-2m2-2 2 1 2-1"/>',
+  tree:'<path d="m12 2-6 8h3l-5 6h5l-2 3h10l-2-3h5l-5-6h3zM12 19v3"/>',
+  ship:'<path d="M11.5 2v15M9 5 3 14h6zM14 4v10h7zM2 17h20l-4 4H6z"/>',
+  hourglass:'<path d="M5 3h14M5 21h14M7 3v3c0 3 2 4 5 6-3 2-5 3-5 6v3m10-18v3c0 3-2 4-5 6 3 2 5 3 5 6v3"/>'
+};
+export function icon(name, size = 20) {
+  return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${shapes[name] || ''}</svg>`;
+}

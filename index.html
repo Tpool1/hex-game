@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#203d34">
+  <meta name="description" content="Settle the isle of Brinewick in a four-player browser board game. Build, trade, and race to ten victory points.">
+  <title>Brinewick · Game table</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/style.css">
+  <link rel="stylesheet" href="./src/board.css">
+  <link rel="stylesheet" href="./src/actions.css">
+  <link rel="stylesheet" href="./src/guide.css">
+  <link rel="stylesheet" href="./src/extras.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#table" class="wordmark" aria-label="Brinewick game table"><img src="./assets/mark.svg" alt="">BRINEWICK</a>
+      <nav aria-label="Primary">
+        <button class="nav-link active" id="nav-table" aria-current="page"><i data-icon="board"></i><span class="wide-name">Game table</span><span class="short-name">Table</span></button>
+        <button class="nav-link" id="nav-guide"><i data-icon="book"></i><span class="wide-name">Field guide</span><span class="short-name">Guide</span></button>
+      </nav>
+      <div class="top-right"><button class="nav-link shop-link" id="shop"><i data-icon="compass"></i>Chart shop</button><span class="nav-divider"></span><span class="online-tag"><i></i>Local game</span><span class="nav-divider"></span><button class="icon-button" id="sound" title="Enable game sound" aria-label="Enable game sound"></button></div>
+    </div>
+  </header>
+  <main id="table">
+    <header class="page-head">
+      <div><div class="kicker"><span class="kicker-line"></span><span id="map-type">CLASSIC MAP</span></div><h1>The isle of Brinewick</h1></div>
+      <div class="head-buttons"><span class="goal"><i data-icon="flag"></i>First to <strong>10 VP</strong></span><button class="button small new-game"><i data-icon="reset"></i>New game</button></div>
+    </header>
+    <div class="table-layout">
+      <div class="map-column">
+        <section class="panel map-panel" aria-label="Island board">
+          <div class="board-stage">
+            <div id="board"></div>
+            <button id="map-key" class="map-chip"><i data-icon="key"></i>Map key</button>
+            <div class="map-coordinates" aria-hidden="true">BRINEWICK <span>•</span> ISLAND CHART</div>
+            <div class="map-tools" aria-label="Map controls">
+              <button aria-label="Zoom out" id="zoom-out" title="Zoom out"><i data-icon="minus"></i></button>
+              <button aria-label="Zoom in" id="zoom-in" title="Zoom in"><i data-icon="plus"></i></button>
+              <span></span><button aria-label="Expand board" id="expand" title="Expand board"><i data-icon="expand"></i></button>
+            </div>
+          </div>
+          <div id="board-prompt" role="status" hidden></div>
+          <div class="board-actions" aria-label="Table actions">
+            <button id="build"><i data-icon="build"></i>Build</button><button id="trade"><i data-icon="trade"></i>Trade</button><button id="develop"><i data-icon="develop"></i>Development<span id="dev-count"></span></button>
+          </div>
+        </section>
+        <section class="panel hand-panel" aria-labelledby="resources-title">
+          <header class="panel-head"><h2 id="resources-title"><i data-icon="cards"></i>Your resources</h2><span class="count-label" id="resource-count"></span></header>
+          <div id="hand"></div>
+        </section>
+      </div>
+      <aside class="sidebar" aria-label="Match information">
+        <section class="turn-card" aria-live="polite"><div class="turn-chart" aria-hidden="true"></div><div class="turn-top"><span id="turn-number" class="micro"></span><span id="round"></span></div>
+          <div class="turn-middle"><div><h2 id="turn-title"></h2><p id="turn-copy"></p></div><div id="dice-art" aria-hidden="true"></div></div>
+          <button id="turn-button"></button>
+        </section>
+        <section class="panel settlers" aria-labelledby="settlers-title"><header class="panel-head"><h2 id="settlers-title"><i data-icon="users"></i>Settlers</h2><span class="micro subtle">VP</span></header><div id="players"></div></section>
+        <section class="panel log-panel" aria-labelledby="log-title"><header class="panel-head"><h2 id="log-title"><i data-icon="history"></i>Game log</h2><button id="full-log" class="text-button" aria-label="View full game log">View all <i data-icon="chevron"></i></button></header><ol id="log"></ol></section>
+      </aside>
+    </div>
+    <footer><span><i data-icon="check"></i><span id="save-status">Game saved on this device</span></span><button class="text-button" id="awards"><i data-icon="award"></i>View awards</button></footer>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title"><header class="dialog-header"><div><div class="kicker" id="dialog-eyebrow"></div><h2 id="dialog-title"></h2></div><button class="dialog-close" id="dialog-close" aria-label="Close dialog"><i data-icon="close"></i></button></header><div id="dialog-body"></div></dialog>
+  <div id="notice" role="status"></div>
+  <noscript>Enable JavaScript to play Brinewick.</noscript>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "brinewick",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An illustrated island strategy game for one human and three computer opponents.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test",
+    "build": "node scripts/build.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,67 @@
+.chart-shop { display: grid; gap: 12px; }
+.chart-shop h3, .chart-shop p, .postgame-sponsor h3, .postgame-sponsor p { margin: 0; }
+.chart-shop p, .postgame-sponsor p { font-size: .91rem; line-height: 1.5; color: #516054; }
+.chart-shop-title, .chart-shop-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.chart-shop-title { justify-content: space-between; }
+.chart-shop-title h3 { color: #243b34; font: 500 1.55rem/1.1 var(--serif,Georgia,serif); }
+.chart-shop-title strong { font-size: .96rem; }
+.chart-shop-controls { margin-top: 3px; }
+.chart-shop .chart-buy, .chart-shop-controls button[aria-pressed="true"] { background: #274b40; border-color: #274b40; color: #fff9e8; }
+.chart-shop button:disabled { opacity: .55; cursor: default; }
+.chart-shop-label { margin-right: 4px; font-size: .84rem; font-weight: 600; }
+.chart-shop-status { min-height: 1.5em; }
+.chart-shop p.chart-shop-status { font-size: .8rem; }
+.chart-preview {
+  position: relative; height: 144px; overflow: hidden; isolation: isolate; border: 1px solid #748188; border-radius: 6px;
+  background: radial-gradient(ellipse at 68% 20%, #b1a999 0, transparent 52%), linear-gradient(120deg,#465e69,#8199a4);
+}
+.chart-preview::before {
+  content: ""; position: absolute; inset: 0; opacity: .45;
+  background-image: radial-gradient(ellipse at center, #eadbb2 0 1px, transparent 1.5px);
+  background-size: 39px 21px;
+}
+.chart-preview-island {
+  position: absolute; width: 228px; height: 166px; top: 50%; left: 50%;
+  transform: translate(-50%, -47%) rotate(-8deg);
+  filter: drop-shadow(0 0 1px #e8c79b) drop-shadow(0 2px 1px #425260);
+}
+.chart-preview-island img {
+  position: absolute; width: 76px; height: 67px; object-fit: cover;
+  clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  filter: saturate(.82) sepia(.2) brightness(.89);
+}
+.chart-preview-island img:nth-child(1) { left: 38px; top: 0; }
+.chart-preview-island img:nth-child(2) { left: 114px; top: 0; }
+.chart-preview-island img:nth-child(3) { left: 0; top: 50px; }
+.chart-preview-island img:nth-child(4) { left: 76px; top: 50px; }
+.chart-preview-island img:nth-child(5) { left: 152px; top: 50px; }
+.chart-preview-island img:nth-child(6) { left: 38px; top: 100px; }
+.chart-preview-island img:nth-child(7) { left: 114px; top: 100px; }
+.postgame-report-link:not([hidden]) { margin-top: 14px; padding-top: 12px; border-top: 1px solid #d5d1bf; display: grid; gap: 6px; justify-items: start; }
+.postgame-report-link a { text-decoration: none; color: #25443b; }
+.postgame-report-link p { margin: 0; color: #596355; font-size: .8rem; }
+.match-report-page .report-main { display: block; max-width: 850px; padding-block: 24px 48px; }
+.report-back { display: inline-block; margin-bottom: 24px; color: #355b4d; font-size: .9rem; }
+.report-intro { color: #526358; margin: 8px 0 24px; line-height: 1.5; }
+.report-grid { display: grid; grid-template-columns: 1.9fr 1fr; gap: 12px; }
+.report-panel { margin-bottom: 12px; padding: 18px; background: var(--panel); border: 1px solid var(--line,#d6d1c2); border-radius: 7px; }
+.report-panel h2, .report-standings caption { margin: 0 0 12px; color: var(--ink); font: 500 24px/1.2 var(--serif,Georgia,serif); text-align: left; }
+.report-standings { border-collapse: collapse; width: 100%; text-align: left; font-size: .91rem; }
+.report-standings th, .report-standings td { padding: 7px 6px; border-top: 1px solid #d7d3c3; }
+.report-standings thead th { font-size: .76rem; color: #586357; }
+.report-awards { display: grid; gap: 3px; font-size: .94rem; }
+.report-awards dt { font-weight: 600; }
+.report-awards dd { margin: 0 0 11px; color: #576358; }
+.report-events { list-style: none; padding: 0; }
+.report-events li { display: grid; grid-template-columns: 60px 1fr; align-items: baseline; padding: 6px 0; gap: 12px; border-top: 1px solid #e3dfd2; font-size: .9rem; line-height: 1.5; }
+.report-turn { font: 11px/1.5 var(--mono,monospace); color: #626a60; }
+.postgame-sponsor:not([hidden]) { margin-top: 24px; display: grid; gap: 10px; padding: 16px; border: 1px solid #d5d1bf; border-radius: 6px; }
+.postgame-sponsor h2 { margin: 0; color: #596354; font: 600 11px/1.5 var(--mono,monospace); letter-spacing: .06em; text-transform: uppercase; }
+.postgame-sponsor p { font-size: .83rem; }
+.postgame-sponsor button { justify-self: start; }
+.report-ad-unit { display: block; width: 100%; min-height: 90px; }
+.report-ad-unit[hidden], .postgame-sponsor [hidden] { display: none !important; }
+@media (max-width: 620px) {
+  .report-grid { grid-template-columns: 1fr; gap: 0; }
+  .report-panel { padding: 12px; }
+}
